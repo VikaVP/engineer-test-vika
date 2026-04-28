@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import mongoose, { type Document, type Model } from 'mongoose';
+import mongoose, { type HydratedDocument, type Model } from 'mongoose';
 
 // ---------------------------------------------------------------------------
 // Zod schemas — define SHAPE only.
@@ -28,6 +28,8 @@ export const RecipeSchema = z.object({
 });
 
 export type TCreateRecipeInput = z.infer<typeof RecipeSchema>;
+export type TRecipeModel = Model<TCreateRecipeInput>;
+export type TRecipeHydratedDocument = HydratedDocument<TCreateRecipeInput>;
 
 export const RecipeDocumentSchema = RecipeSchema.extend({
   _id: z.string(),
@@ -50,7 +52,12 @@ const ingredientMongooseSchema = new mongoose.Schema(
   { _id: false }
 );
 
-const recipeMongooseSchema = new mongoose.Schema(
+interface RecipeDoc extends TCreateRecipeInput {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const recipeMongooseSchema = new mongoose.Schema<RecipeDoc>(
   {
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true },
@@ -71,7 +78,6 @@ const recipeMongooseSchema = new mongoose.Schema(
   }
 );
 
-// HMR-safe model creation (prevents "Cannot overwrite model" error in Next.js dev)
-export const RecipeModel: Model<TCreateRecipeInput & Document> =
-  (mongoose.models['Recipe'] as Model<TCreateRecipeInput & Document> | undefined) ??
-  mongoose.model<TCreateRecipeInput & Document>('Recipe', recipeMongooseSchema);
+export const RecipeModel =
+  (mongoose.models?.Recipe as mongoose.Model<RecipeDoc>) ||
+  mongoose.model<RecipeDoc>('Recipe', recipeMongooseSchema);

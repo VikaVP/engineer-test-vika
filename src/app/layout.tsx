@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import { Providers } from './providers';
 
+
 export const metadata: Metadata = {
   title: 'Recipe Manager — Interview Test',
   description: 'Senior fullstack engineer interview scaffold',

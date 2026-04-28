@@ -56,17 +56,19 @@ Follow the patterns you see there in your own implementation.
 
 Each recipe has:
 
-| Field         | Type                           | Notes                                                          |
-| ------------- | ------------------------------ | -------------------------------------------------------------- |
-| `title`       | `string`                       |                                                                |
-| `description` | `string`                       |                                                                |
-| `servings`    | `number` (integer)             |                                                                |
-| `prepMin`     | `number` (minutes)             |                                                                |
-| `cookMin`     | `number` (minutes)             |                                                                |
-| `difficulty`  | `"easy" \| "medium" \| "hard"` |                                                                |
-| `tags`        | `string[]`                     |                                                                |
-| `ingredients` | `{ name, qty, unit }[]`        | `unit` is a field for the measurement unit (e.g., g, ml, cups) |
-| `steps`       | `string[]`                     | ordered                                                        |
+
+| Field         | Type                         | Notes                                                          |
+| ------------- | ---------------------------- | -------------------------------------------------------------- |
+| `title`       | `string`                     |                                                                |
+| `description` | `string`                     |                                                                |
+| `servings`    | `number` (integer)           |                                                                |
+| `prepMin`     | `number` (minutes)           |                                                                |
+| `cookMin`     | `number` (minutes)           |                                                                |
+| `difficulty`  | `"easy" | "medium" | "hard"` |                                                                |
+| `tags`        | `string[]`                   |                                                                |
+| `ingredients` | `{ name, qty, unit }[]`      | `unit` is a field for the measurement unit (e.g., g, ml, cups) |
+| `steps`       | `string[]`                   | ordered                                                        |
+
 
 ---
 

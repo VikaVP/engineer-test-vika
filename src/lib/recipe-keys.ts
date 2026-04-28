@@ -13,10 +13,14 @@ export const recipeKeys = {
 
   lists: () => [...recipeKeys.all, 'list'] as const,
 
+  titles: () => [...recipeKeys.all, 'titles'] as const,
+
   list: (filters: {
     search?: string;
     tags?: string[];
     difficulty?: string;
+    page?: number;
+    pageSize?: number;
     cursor?: string;
   } = {}) => [...recipeKeys.lists(), filters] as const,
 
